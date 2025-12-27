@@ -1,0 +1,343 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Adminmaster.master.cs" Inherits="Admin_Adminmaster" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Focus - Bootstrap Admin Dashboard </title>
+    <!-- Favicon icon -->
+
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon.png">
+    <link rel="stylesheet" href="./vendor/owl-carousel/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="./vendor/owl-carousel/css/owl.theme.default.min.css">
+    <link href="./vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
+
+    <link href="./vendor/jqvmap/css/jqvmap.min.css" rel="stylesheet">
+
+    <link href="./css/style.css" rel="stylesheet">
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!--**********************************
+        Main wrapper start
+    ***********************************-->
+        <div id="main-wrapper">
+
+            <!--**********************************
+            Nav header start
+        ***********************************-->
+            <div class="nav-header">
+                <a href="index.html" class="brand-logo">
+                    <img class="logo-abbr" src="./images/logo.png" alt="">
+                    <img class="logo-compact" src="./images/logo-text.png" alt="">
+                    <img class="brand-title" src="./images/logo-text.png" alt="">
+                </a>
+
+                <div class="nav-control">
+                    <div class="hamburger">
+                        <span class="line"></span><span class="line"></span><span class="line"></span>
+                    </div>
+                </div>
+            </div>
+            <!--**********************************
+            Nav header end
+        ***********************************-->
+
+            <!--**********************************
+            Header start
+        ***********************************-->
+            <div class="header">
+                <div class="header-content">
+                    <nav class="navbar navbar-expand">
+                    <div class="collapse navbar-collapse justify-content-between">
+                        <div class="header-left">
+                            <div class="search_bar dropdown">
+                                <span class="search_icon p-3 c-pointer" data-toggle="dropdown">
+                                    <i class="mdi mdi-magnify"></i>
+                                </span>
+                                <div class="dropdown-menu p-0 m-0">
+                                   
+                                        <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                                
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="navbar-nav header-right">
+                            <li class="nav-item dropdown notification_dropdown">
+                                <a class="nav-link" href="#" role="button" data-toggle="dropdown">
+                                    <i class="mdi mdi-bell"></i>
+                                    <div class="pulse-css"></div>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <ul class="list-unstyled">
+                                        <li class="media dropdown-item">
+                                            <span class="success"><i class="ti-user"></i></span>
+                                            <div class="media-body">
+                                                <a href="#">
+                                                    <p><strong>Martin</strong> has added a <strong>customer</strong> Successfully
+                                                    </p>
+                                                </a>
+                                            </div>
+                                            <span class="notify-time">3:20 am</span>
+                                        </li>
+                                        <li class="media dropdown-item">
+                                            <span class="primary"><i class="ti-shopping-cart"></i></span>
+                                            <div class="media-body">
+                                                <a href="#">
+                                                    <p><strong>Jennifer</strong> purchased Light Dashboard 2.0.</p>
+                                                </a>
+                                            </div>
+                                            <span class="notify-time">3:20 am</span>
+                                        </li>
+                                        <li class="media dropdown-item">
+                                            <span class="danger"><i class="ti-bookmark"></i></span>
+                                            <div class="media-body">
+                                                <a href="#">
+                                                    <p><strong>Robin</strong> marked a <strong>ticket</strong> as unsolved.
+                                                    </p>
+                                                </a>
+                                            </div>
+                                            <span class="notify-time">3:20 am</span>
+                                        </li>
+                                        <li class="media dropdown-item">
+                                            <span class="primary"><i class="ti-heart"></i></span>
+                                            <div class="media-body">
+                                                <a href="#">
+                                                    <p><strong>David</strong> purchased Light Dashboard 1.0.</p>
+                                                </a>
+                                            </div>
+                                            <span class="notify-time">3:20 am</span>
+                                        </li>
+                                        <li class="media dropdown-item">
+                                            <span class="success"><i class="ti-image"></i></span>
+                                            <div class="media-body">
+                                                <a href="#">
+                                                    <p><strong> James.</strong> has added a<strong>customer</strong> Successfully
+                                                    </p>
+                                                </a>
+                                            </div>
+                                            <span class="notify-time">3:20 am</span>
+                                        </li>
+                                    </ul>
+                                    <a class="all-notification" href="#">See all notifications <i
+                                            class="ti-arrow-right"></i></a>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown header-profile">
+                                <a class="nav-link" href="#" role="button" data-toggle="dropdown">
+                                    <i class="mdi mdi-account"></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <asp:panel ID="panelUser" Visible="false" runat="server">
+                                         <a href="./app-profile.html" class="dropdown-item">
+                                        <i class="icon-user"></i>
+                                        <asp:label text=""  ID="lbladminuser" runat="server" />
+                                    </a>
+                                    </asp:panel>
+                                    
+                                    <a href="./app-profile.html" class="dropdown-item">
+                                        <i class="icon-user"></i>
+                                        <span class="ml-2">Profile </span>
+                                    </a>
+                                    <a href="./email-inbox.html" class="dropdown-item">
+                                        <i class="icon-envelope-open"></i>
+                                        <span class="ml-2">Inbox </span>
+                                    </a>
+                                    <a href="./page-login.html" class="dropdown-item">
+                                         <asp:panel ID="panelLogOut" Visible="false" runat="server">
+
+                                        <i class="icon-key"></i>
+                                           <span>
+                                            <asp:linkbutton text="LogOut" ID="btnLogOut" OnClick="btnLogOut_Click" runat="server" />
+
+                                           </span>
+                                        </asp:panel>
+                                     
+                                        <asp:panel ID="panellogin" Visible="false" runat="server">
+                                            <span>
+                                        <a href="AdminLogin.aspx" class="ml-2">Login</a>
+
+                                            </span>
+
+                                        </asp:panel>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                </div>
+            </div>
+            <!--**********************************
+            Header end ti-comment-alt
+        ***********************************-->
+
+            <!--**********************************
+            Sidebar start
+        ***********************************-->
+            <div class="quixnav">
+                <div class="quixnav-scroll">
+                    <ul class="metismenu" id="menu">
+                        <li class="nav-label first">Main Menu</li>
+                        <li><a class="has-arrow" href="Dashboard.aspx" aria-expanded="false"><i
+                            class="icon icon-single-04"></i><span class="nav-text">Dashboard</span></a>
+
+                        <li><a class="has-arrow" href="Category.aspx" aria-expanded="false"><i
+                            class="icon icon-app-store"></i><span class="nav-text">Category</span></a>
+
+                        </li>
+                        <li><a class="has-arrow" href="SubCategory.aspx" aria-expanded="false"><i
+                            class="icon icon-chart-bar-33"></i><span class="nav-text">Sub-Category</span></a>
+
+                        </li>
+                        <li><a class="has-arrow" href="ThirdCategory.aspx" aria-expanded="false"><i
+                            class="icon icon-chart-bar-33"></i><span class="nav-text">Third-Category</span></a>
+
+                        </li>
+
+                        <li><a class="has-arrow" href="Brand.aspx" aria-expanded="false"><i
+                            class="icon icon-world-2"></i><span class="nav-text">Brand</span></a>
+
+                        </li>
+
+                        <li><a class="has-arrow" href="Product.aspx" aria-expanded="false"><i
+                            class="icon icon-plug"></i><span class="nav-text">Product</span></a>
+
+                        </li>
+                        <li><a href="Order.aspx" aria-expanded="false"><i class="icon icon-globe-2"></i><span
+                            class="nav-text">Order</span></a></li>
+
+                        <li><a class="has-arrow" href="Country.aspx" aria-expanded="false"><i
+                            class="icon icon-layout-25"></i><span class="nav-text">Country</span></a>
+
+                        </li>
+                        <li><a class="has-arrow" href="State.aspx" aria-expanded="false"><i
+                            class="icon icon-layout-25"></i><span class="nav-text">State</span></a>
+
+                        </li>
+                        <li><a class="has-arrow" href="City.aspx" aria-expanded="false"><i
+                            class="icon icon-layout-25"></i><span class="nav-text">City</span></a>
+
+                        </li>
+                        <li><a class="has-arrow" href="Area.aspx" aria-expanded="false"><i
+                            class="icon icon-layout-25"></i><span class="nav-text">Area</span></a>
+
+                        </li>
+                        <li><a class="has-arrow" href="SpecificationType.aspx" aria-expanded="false"><i
+                            class="icon icon-layout-25"></i><span class="nav-text">Specification Type</span></a>
+
+                        </li>
+                        <li><a class="has-arrow" href="SpecificationOption.aspx" aria-expanded="false"><i
+                            class="icon icon-layout-25"></i><span class="nav-text">Specification Option</span></a>
+
+                        </li>
+
+
+                        <li><a class="has-arrow" href="#" aria-expanded="false"><i
+                            class="icon icon-single-copy-06"></i><span class="nav-text">Order</span></a>
+                            <ul aria-expanded="false">
+                                <li><a href="DateWise.aspx">Date Wise</a></li>
+                                <li><a href="MonthWise.aspx">Month Wise</a></li>
+                                <li><a href="YearWise.aspx">Year Wise</a></li>
+
+                                <li><a href="FinacialYearWise.aspx">Finacial Year Wise</a></li>
+
+
+
+
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+            <!--**********************************
+            Sidebar end
+        ***********************************-->
+
+            <!--**********************************
+            Content body start
+        ***********************************-->
+            <div class="content-body">
+                <!-- row -->
+                <asp:ContentPlaceHolder ID="ContentPlaceRight" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+            <!--**********************************
+            Content body end
+        ***********************************-->
+
+
+            <!--**********************************
+            Footer start
+        ***********************************-->
+            <div class="footer">
+                <div class="copyright">
+                    <p>Copyright © Designed &amp; Developed by <a href="#" target="_blank">Rohit</a> 2025</p>
+                </div>
+            </div>
+            <!--**********************************
+            Footer end
+        ***********************************-->
+
+            <!--**********************************
+           Support ticket button start
+        ***********************************-->
+
+            <!--**********************************
+           Support ticket button end
+        ***********************************-->
+
+
+        </div>
+        <!--**********************************
+        Main wrapper end
+    ***********************************-->
+    </form>
+    <!--**********************************
+        Scripts
+    ***********************************-->
+    <!-- Required vendors -->
+    <script src="./vendor/global/global.min.js"></script>
+    <script src="./js/quixnav-init.js"></script>
+    <script src="./js/custom.min.js"></script>
+
+
+    <!-- Vectormap -->
+    <script src="./vendor/raphael/raphael.min.js"></script>
+    <script src="./vendor/morris/morris.min.js"></script>
+
+
+    <script src="./vendor/circle-progress/circle-progress.min.js"></script>
+    <script src="./vendor/chart.js/Chart.bundle.min.js"></script>
+
+    <script src="./vendor/gaugeJS/dist/gauge.min.js"></script>
+
+    <!--  flot-chart js -->
+    <script src="./vendor/flot/jquery.flot.js"></script>
+    <script src="./vendor/flot/jquery.flot.resize.js"></script>
+
+    <!-- Owl Carousel -->
+    <script src="./vendor/owl-carousel/js/owl.carousel.min.js"></script>
+
+    <!-- Counter Up -->
+    <script src="./vendor/jqvmap/js/jquery.vmap.min.js"></script>
+    <script src="./vendor/jqvmap/js/jquery.vmap.usa.js"></script>
+    <script src="./vendor/jquery.counterup/jquery.counterup.min.js"></script>
+
+
+    <!-- Datatable -->
+    <script src="./vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="./js/plugins-init/datatables.init.js"></script>
+
+    <script src="./js/dashboard/dashboard-1.js"></script>
+    <asp:ContentPlaceHolder ID="ContentPlaceJavaScript" runat="server"></asp:ContentPlaceHolder>
+</body>
+</html>
